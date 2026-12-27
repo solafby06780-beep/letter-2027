@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رسالة يناير لكِ يا غدوشه ❤️</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Arabic (Amiri & Cairo) + English Serif/Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --cream: #F5EFE6;
+      --cream-soft: #FDF8F3;
+      --burgundy: #7A1C24;
+      --burgundy-deep: #5D1219;
+      --rose: #E26D85;
+      --ink: #3B171B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Amiri', sans-serif;
+      background-color: #E5DACB;
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-amiri { font-family: 'Amiri', serif; }
+    .font-serif-en { font-family: 'Cormorant Garamond', serif; }
+    .font-script-en { font-family: 'Great Vibes', cursive; }
+
+    /* Clean editorial container without transform/backdrop-filter hit traps */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--cream);
+      position: relative;
+      box-shadow: 0 20px 60px rgba(93, 18, 25, 0.16);
+      overflow-x: hidden;
+    }
+
+    /* Mailbox screen: no backdrop-filter or transforms that intercept hits */
+    #mailboxScreen {
+      position: relative;
+      min-height: 100vh;
+      background-color: var(--cream);
+      z-index: 10;
+    }
+
+    /* Decorative floating envelopes strictly behind content */
+    .deco-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .mailbox-content {
+      position: relative;
+      z-index: 20;
+    }
+
+    /* Native button guarantee: above everything, no pseudo-elements, non-intercepting children */
+    #openBtn {
+      position: relative;
+      z-index: 99999;
+      pointer-events: auto;
+      touch-action: manipulation;
+      cursor: pointer;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #openBtn::before,
+    #openBtn::after {
+      content: none !important;
+      display: none !important;
+    }
+    #openBtn * {
+      pointer-events: none;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    @keyframes floatSlowAlt {
+      0%, 100% { transform: translateY(0px) rotate(8deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+    .float-1 { animation: floatSlow 5.5s ease-in-out infinite; }
+    .float-2 { animation: floatSlowAlt 6.2s ease-in-out infinite; }
+    .float-3 { animation: floatSlow 4.8s ease-in-out infinite 0.7s; }
+
+    /* Envelope */
+    .envelope-wrapper { perspective: 900px; }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .envelope-open .envelope-flap { transform: rotateX(180deg); }
+    .envelope-seal { transition: opacity 0.35s ease, transform 0.35s ease; }
+    .envelope-open .envelope-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+      pointer-events: none;
+    }
+
+    /* Unclipped letter */
+    .letter-paper {
+      display: none;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .letter-paper.open {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 16px;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+    }
+
+    /* LOVE Cards */
+    .love-card {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+      transform-origin: bottom center;
+      cursor: pointer;
+    }
+    .love-card:hover {
+      z-index: 30 !important;
+      box-shadow: 0 14px 28px rgba(93, 18, 25, 0.25);
+    }
+    .love-card.active {
+      transform: translateY(-18px) rotate(0deg) scale(1.08) !important;
+      z-index: 40 !important;
+      box-shadow: 0 18px 34px rgba(93, 18, 25, 0.32);
+    }
+
+    /* Vinyl & Notes */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spinning { animation: spinSlow 6s linear infinite; }
+    .vinyl-paused {
+      animation: spinSlow 6s linear infinite;
+      animation-play-state: paused;
+    }
+
+    @keyframes noteFloat {
+      0% { opacity: 0; transform: translateY(0) scale(0.8); }
+      30% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-38px) translateX(8px) scale(1.1); }
+    }
+    .note-anim-1 { animation: noteFloat 2.4s ease-in-out infinite; }
+    .note-anim-2 { animation: noteFloat 2.8s ease-in-out infinite 0.9s; }
+    .note-anim-3 { animation: noteFloat 2.6s ease-in-out infinite 1.6s; }
+    .notes-hidden { opacity: 0; pointer-events: none; }
+
+    /* Equalizer */
+    @keyframes eqBar {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .eq-bar {
+      width: 4px;
+      background-color: var(--burgundy);
+      border-radius: 9999px;
+      height: 6px;
+      transition: height 0.2s ease;
+    }
+    .playing .eq-bar:nth-child(1) { animation: eqBar 0.7s ease-in-out infinite; }
+    .playing .eq-bar:nth-child(2) { animation: eqBar 0.9s ease-in-out infinite 0.15s; }
+    .playing .eq-bar:nth-child(3) { animation: eqBar 0.6s ease-in-out infinite 0.3s; }
+    .playing .eq-bar:nth-child(4) { animation: eqBar 0.85s ease-in-out infinite 0.2s; }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+    .heart-pulse { animation: heartBeat 2.2s ease-in-out infinite; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .twinkle { animation: twinkle 2.5s ease-in-out infinite; }
+    .twinkle-delay { animation: twinkle 3s ease-in-out infinite 1.1s; }
+
+    input[type="range"].seek-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E7D9C9;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].seek-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: var(--burgundy);
+      border: 2px solid var(--cream-soft);
+      box-shadow: 0 1px 4px rgba(93, 18, 25, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-shell">
+
+    <!-- ==========================================
+         1. MAILBOX SCREEN (#mailboxScreen)
+         ========================================== -->
+    <section
+      id="mailboxScreen"
+      class="flex flex-col items-center justify-center px-6 py-12 overflow-hidden"
+      style="display: flex;"
+    >
+      <!-- Decorative floating envelopes (pointer-events: none, z-index: 0) -->
+      <div class="deco-layer select-none" aria-hidden="true">
+        <svg class="absolute top-14 left-4 float-1 opacity-90" width="58" height="40" viewBox="0 0 64 44" fill="none">
+          <rect x="2" y="2" width="60" height="40" rx="4" fill="#FDF8F3" stroke="#E5D7C5" stroke-width="1.5"/>
+          <path d="M2 4L32 25L62 4" stroke="#E5D7C5" stroke-width="1.5"/>
+          <path d="M32 27C32 27 26 22.5 26 19.2C26 17.4 27.4 16 29.1 16C30.3 16 31.4 16.7 32 17.7C32.6 16.7 33.7 16 34.9 16C36.6 16 38 17.4 38 19.2C38 22.5 32 27 32 27Z" fill="#7A1C24"/>
+        </svg>
+        <svg class="absolute top-28 right-5 float-2 opacity-90" width="52" height="36" viewBox="0 0 64 44" fill="none">
+          <rect x="2" y="2" width="60" height="40" rx="4" fill="#FDF8F3" stroke="#E5D7C5" stroke-width="1.5"/>
+          <path d="M2 4L32 25L62 4" stroke="#E5D7C5" stroke-width="1.5"/>
+          <path d="M32 27C32 27 26 22.5 26 19.2C26 17.4 27.4 16 29.1 16C30.3 16 31.4 16.7 32 17.7C32.6 16.7 33.7 16 34.9 16C36.6 16 38 17.4 38 19.2C38 22.5 32 27 32 27Z" fill="#7A1C24"/>
+        </svg>
+        <svg class="absolute bottom-32 right-6 float-3 opacity-85" width="54" height="38" viewBox="0 0 64 44" fill="none">
+          <rect x="2" y="2" width="60" height="40" rx="4" fill="#FDF8F3" stroke="#E5D7C5" stroke-width="1.5"/>
+          <path d="M2 4L32 25L62 4" stroke="#E5D7C5" stroke-width="1.5"/>
+          <path d="M32 27C32 27 26 22.5 26 19.2C26 17.4 27.4 16 29.1 16C30.3 16 31.4 16.7 32 17.7C32.6 16.7 33.7 16 34.9 16C36.6 16 38 17.4 38 19.2C38 22.5 32 27 32 27Z" fill="#7A1C24"/>
+        </svg>
+        <svg class="absolute bottom-24 left-6 float-2 opacity-80" width="46" height="32" viewBox="0 0 64 44" fill="none">
+          <rect x="2" y="2" width="60" height="40" rx="4" fill="#FDF8F3" stroke="#E5D7C5" stroke-width="1.5"/>
+          <path d="M2 4L32 25L62 4" stroke="#E5D7C5" stroke-width="1.5"/>
+          <path d="M32 27C32 27 26 22.5 26 19.2C26 17.4 27.4 16 29.1 16C30.3 16 31.4 16.7 32 17.7C32.6 16.7 33.7 16 34.9 16C36.6 16 38 17.4 38 19.2C38 22.5 32 27 32 27Z" fill="#7A1C24"/>
+        </svg>
+      </div>
+
+      <!-- Mailbox Content -->
+      <div class="mailbox-content w-full flex flex-col items-center justify-center">
+        <!-- Vintage Burgundy Mailbox SVG -->
+        <div class="mb-6 w-60 sm:w-64 drop-shadow-lg">
+          <svg viewBox="0 0 240 270" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="120" cy="252" rx="84" ry="12" fill="#E2D2C0" />
+            <rect x="52" y="208" width="22" height="42" rx="4" fill="#5D1219" />
+            <rect x="166" y="208" width="22" height="42" rx="4" fill="#5D1219" />
+            <rect x="92" y="210" width="16" height="32" rx="3" fill="#470B10" />
+            <rect x="132" y="210" width="16" height="32" rx="3" fill="#470B10" />
+            <path d="M40 90C40 42 75 12 120 12C165 12 200 42 200 90V214H40V90Z" fill="#7A1C24" stroke="#5D1219" stroke-width="3"/>
+            <path d="M62 76C78 58 100 62 120 44C140 62 162 58 178 76" stroke="#C55A68" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M120 34L126 42L120 50L114 42L120 34Z" fill="#C55A68"/>
+            <circle cx="120" cy="64" r="4" fill="#C55A68"/>
+            <rect x="52" y="96" width="136" height="30" rx="4" fill="#5D1219" stroke="#B64958" stroke-width="1.5"/>
+            <text x="120" y="116" text-anchor="middle" fill="#F5EFE6" font-family="Cormorant Garamond, serif" font-size="14" letter-spacing="2" font-weight="600">JANUARY LETTER</text>
+            <g transform="translate(76, 126)">
+              <rect x="0" y="0" width="88" height="44" rx="3" fill="#FDF8F3" stroke="#E4D6C4" stroke-width="1.5"/>
+              <path d="M2 2L44 26L86 2" stroke="#D8C6B2" stroke-width="1.5"/>
+              <path d="M44 38C44 38 35 31.5 35 26.8C35 24.1 37 22 39.6 22C41.4 22 43 23 44 24.5C45 23 46.6 22 48.4 22C51 22 53 24.1 53 26.8C53 31.5 44 38 44 38Z" fill="#7A1C24"/>
+            </g>
+            <rect x="52" y="156" width="136" height="8" rx="4" fill="#3B090D" />
+            <rect x="56" y="176" width="128" height="28" rx="4" fill="#69151C" stroke="#B64958" stroke-width="1.5"/>
+            <path d="M60 180L120 198L180 180" stroke="#B64958" stroke-width="1.2" opacity="0.7"/>
+            <circle cx="120" cy="200" r="3" fill="#F5EFE6" opacity="0.85"/>
+          </svg>
+        </div>
+
+        <h1 class="font-amiri text-2xl sm:text-3xl font-bold text-[#3B171B] mb-2 text-center">
+          رسالة يناير لكِ يا غدوشه ❤️
+        </h1>
+
+        <div class="w-full max-w-[290px] flex flex-col items-center gap-5 mt-1">
+          <p dir="ltr" class="font-serif-en italic text-2xl sm:text-[26px] font-semibold text-[#7A1C24] tracking-wide select-none">
+            from Mahawe❤️
+          </p>
+
+          <button
+            id="openBtn"
+            type="button"
+            onclick="window.__openGhdousha && window.__openGhdousha()"
+            class="w-44 py-3.5 rounded-full bg-[#7A1C24] hover:bg-[#5D1219] active:scale-95 text-[#F5EFE6] font-semibold text-base shadow-lg transition"
+          >
+            <span>افتحي</span>
+          </button>
+
+          <a
+            href="#main"
+            onclick="if (window.__openGhdousha) { window.__openGhdousha(); return false; }"
+            class="text-xs text-[#7A1C24]/80 underline underline-offset-4 hover:text-[#5D1219]"
+          >
+            فتح الرسالة مباشرة
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. MAIN EXPERIENCE SCREEN (#mainScreen)
+         ========================================== -->
+    <div id="main" aria-hidden="true">
+      <div id="mainScreen" style="display: none;">
+
+        <!-- Starry Fireworks Intro -->
+        <section
+          id="fireworksSection"
+          class="relative w-full h-[380px] sm:h-[420px] bg-gradient-to-b from-[#1A131A] via-[#2C1B22] to-[#3F252A] overflow-hidden flex flex-col items-center justify-center"
+        >
+          <canvas id="fireworksCanvas" class="deco-layer w-full h-full"></canvas>
+          <svg class="deco-layer w-full h-24 top-auto opacity-40" viewBox="0 0 480 100" preserveAspectRatio="none">
+            <path d="M0 100L0 65Q120 35 240 65T480 55L480 100Z" fill="#120B0F"/>
+          </svg>
+          <div class="relative z-10 text-center px-6">
+            <p class="font-script-en text-5xl sm:text-6xl text-[#F5EFE6] drop-shadow-[0_4px_18px_rgba(255,220,210,0.35)]" dir="ltr">
+              01 Jan 2027
+            </p>
+            <p class="mt-3 text-xs tracking-[0.25em] uppercase text-[#E8B4BC]/90 font-serif-en" dir="ltr">
+              A New Year With You
+            </p>
+            <a
+              href="#letterSection"
+              class="mt-4 inline-block px-5 py-2 rounded-full bg-[#F5EFE6]/15 border border-[#F5EFE6]/35 text-[#F5EFE6] text-xs font-semibold hover:bg-[#F5EFE6]/25 transition"
+            >
+              تخطي إلى الرسالة ↓
+            </a>
+          </div>
+          <div class="deco-layer top-auto h-16 bg-gradient-to-t from-[#F5EFE6] to-transparent"></div>
+        </section>
+
+        <!-- Opening Quote Card -->
+        <section class="px-6 pt-6 pb-8 text-center">
+          <div class="bg-[#FDF8F3] border border-[#E3D3C0] rounded-3xl px-6 py-7 shadow-sm relative overflow-hidden">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-[#7A1C24]/10 flex items-center justify-center">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#7A1C24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+            <p class="font-amiri text-2xl sm:text-3xl leading-relaxed font-bold text-[#3B171B]">
+              يكفيني من الحب إني أبتدي
+              <br />
+              سنة جديدة معاك
+            </p>
+            <div class="w-16 h-[1.5px] bg-[#E26D85]/50 mx-auto mt-4"></div>
+          </div>
+        </section>
+
+        <!-- Interactive Envelope & Full Unclipped Letter -->
+        <section id="letterSection" class="px-5 pb-10 text-center">
+          <p class="font-serif-en italic text-xl text-[#7A1C24] mb-4" dir="ltr">
+            a letter for January
+          </p>
+
+          <div id="envelopeTrigger" class="envelope-wrapper mx-auto max-w-[300px] cursor-pointer select-none">
+            <div class="relative w-full aspect-[3/2] bg-[#7A1C24] rounded-md shadow-xl overflow-visible">
+              <div class="absolute inset-0 bg-[#5D1219] rounded-md"></div>
+              <svg class="absolute inset-0 w-full h-full rounded-md" viewBox="0 0 300 200" preserveAspectRatio="none">
+                <polygon points="0,0 150,108 0,200" fill="#852028" stroke="#5D1219" stroke-width="1"/>
+                <polygon points="300,0 150,108 300,200" fill="#7A1C24" stroke="#5D1219" stroke-width="1"/>
+                <polygon points="0,200 150,98 300,200" fill="#711820" stroke="#5D1219" stroke-width="1.2"/>
+              </svg>
+              <div class="envelope-flap absolute top-0 left-0 w-full h-[58%] z-20">
+                <svg class="w-full h-full drop-shadow-md" viewBox="0 0 300 116" preserveAspectRatio="none">
+                  <polygon points="0,0 150,112 300,0" fill="#8D242C" stroke="#5D1219" stroke-width="1"/>
+                </svg>
+              </div>
+              <div class="envelope-seal absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-gradient-to-br from-[#C9384E] to-[#7A1C24] shadow-lg flex items-center justify-center border-2 border-[#9B2235]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FDF8F3">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+            </div>
+            <p id="envelopeHint" class="mt-4 text-sm font-amiri text-[#7A1C24] tracking-wide">
+              اضغطي على الظرف
+            </p>
+          </div>
+
+          <article id="letterPaper" class="letter-paper mx-auto max-w-[410px] bg-[#FDF8F3] border border-[#E3CFBC] rounded-2xl p-4 sm:p-5 shadow-md text-right">
+            <div class="border border-[#E9D8C8] rounded-xl p-4 sm:p-5">
+              <h2 class="font-amiri text-xl sm:text-2xl font-bold text-[#7A1C24] text-center mb-3 leading-snug">
+                إلى اسدي وتؤام روحي وقلبي
+              </h2>
+              <div class="mb-3 rounded-xl bg-[#F5EFE6] border border-[#E26D85]/40 px-3.5 py-2.5 text-center">
+                <p class="text-[11px] tracking-wider text-[#7A1C24] font-semibold mb-0.5">إهداء يناير 2027</p>
+                <p class="font-amiri text-[15.5px] font-bold text-[#3B171B] leading-relaxed">
+                  إلى غدوشه من Mahawe — لأنكِ بداية كل عام جميل وأجمل ما في أيامي 🤍
+                </p>
+              </div>
+              <p class="font-amiri text-[16.5px] sm:text-[17.5px] leading-[1.7] text-[#3B171B] m-0">هذي الرساله إلى اسدي وتؤام روحي وقلبي حبيت أكون أول شخص يهنيك بالسنة الجديدة، وحبيت أكون أول شخص يقولك كل عام وانتت بخيررر، وحبيت أبدأ هالسنة وأنا أقولك إنك أجممممممل أقدارييي، أحبك my twins👯‍♀️!!! أحبك بالأيام اللي مضت، وأحبك بعددد الأيام اللي جاية، وأحبك بكل شعوور حلو ما قدرت أوصفه بالكلام يياكل دنيتي ، أحبك حبببب أكبر من كل الحروف والكلام، وأحبك بكل لحظة وكل ثانية وكل يومممم اختي ودنيتي انت اخخ اتمنننننى لك سنة حلووووة تشبه قلببك، سنة مليانة فرححح وضحكاتتت وأخباررر تسرّ قلبككك، اتمنى تتحقق كللل أمنياتك، وكللل شيء تمنّيتيه يصير واقع قدام عيونككك ياارب، اتمنى ربي يكتب لك من الأقدار أجملها، ومن الأفراح أكملها، ومن السعادة أكثررر مما تتمنين. واتمنننننى أكون معاك بكل سنينككك، مو بس هالسنة، أبي أكون معاك بكل سنة جديدة، بكل بداية وبكل نهاية، بكل فرحة وبكل إنجاز، أبي أشوفك تكبرين وتحققين أحلامككك وأكون أول وحدة تفرح لككك، واتمنى نعيش سوااا سنيننن طويلة مليانة ذكرياتتت ومواقف وضحكات ما تنتهي اخخ والله اني احبك يا توينزي اتمنى كل سنة نرجع نقرأ كلامنا ونستوعب قد إيش كناااا محظوظين ببعض ويزيد حبنا لبعض فكل مرة. ياااا حظييي فييك ويا حظ أيامي اللي عرفتك فيها، انتت مو مجرد شخص بحياتي، انتت أسدي وقلبي وتوأمي وقطعة من روحي، انتت من أجمل الأشياء اللي صارت لي، ومن الأقدار اللي أحمد ربي عليها بكللل يوم. احبببك غددووشششتي، أحبك بكللل أعوامي، وبكللل أيامي، وبكللل لحظاتي، واتمنى تكونين معي في كللل سنة جاية، وكللل سنة وانتت أجمل أقدارييي، وكللل سنة وانتت قلبييي، ويا ربببب ما أشوف سنة حلوة إلا وانتت فيهاااا ❤️</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Ribbon & Fanned LOVE Cards -->
+        <section class="py-6 text-center overflow-hidden">
+          <div class="relative w-full my-4 flex items-center justify-center">
+            <svg viewBox="0 0 480 96" class="w-full h-auto" fill="none">
+              <defs>
+                <path id="ribbonCurve" d="M 35 66 Q 130 22, 240 52 T 445 48" />
+              </defs>
+              <path d="M 28 66 Q 130 16, 240 50 T 452 44" stroke="#E4B2BA" stroke-width="34" stroke-linecap="round" opacity="0.92"/>
+              <text fill="#5C131D" font-family="Cormorant Garamond, serif" font-size="20" font-style="italic" font-weight="600">
+                <textPath href="#ribbonCurve" startOffset="50%" text-anchor="middle">
+                  In your eyes, I found my forever.
+                </textPath>
+              </text>
+            </svg>
+          </div>
+
+          <p class="font-serif-en italic text-xl text-[#7A1C24] mt-6 mb-8" dir="ltr">
+            pick a card
+          </p>
+
+          <div class="relative flex items-center justify-center h-44 px-4" dir="ltr">
+            <button
+              type="button"
+              data-note="يا حظي فيك يا توأم روحي 👯‍♀️"
+              class="love-card relative z-10 w-24 h-36 -mr-6 rounded-xl bg-[#E26D85] border-2 border-[#3B171B] shadow-md flex flex-col justify-between p-2.5 text-[#3B171B]"
+              style="transform: rotate(-12deg) translateY(8px);"
+            >
+              <div class="text-left leading-none"><span class="font-serif-en text-2xl font-bold block">L</span><span class="text-xs">👅</span></div>
+              <div class="text-center text-2xl">❣️</div>
+              <div class="text-right leading-none rotate-180"><span class="font-serif-en text-lg font-bold block">L</span></div>
+            </button>
+
+            <button
+              type="button"
+              data-note="أختي ودنيتي وأجمل أقداري ❤️"
+              class="love-card relative z-20 w-24 h-36 -mr-6 rounded-xl bg-[#E26D85] border-2 border-[#3B171B] shadow-md flex flex-col justify-between p-2.5 text-[#3B171B]"
+              style="transform: rotate(-4deg);"
+            >
+              <div class="text-left leading-none"><span class="font-serif-en text-2xl font-bold block">O</span><span class="text-xs">☀️</span></div>
+              <div class="text-center text-2xl">🦁</div>
+              <div class="text-right leading-none rotate-180"><span class="font-serif-en text-lg font-bold block">O</span></div>
+            </button>
+
+            <button
+              type="button"
+              data-note="الله يديم ضحكتك يااجمل واقوى اسد بالدنيا 🦁 my lion والله وشمسي☀️"
+              class="love-card relative z-20 w-24 h-36 -mr-6 rounded-xl bg-[#E26D85] border-2 border-[#3B171B] shadow-md flex flex-col justify-between p-2.5 text-[#3B171B]"
+              style="transform: rotate(4deg);"
+            >
+              <div class="text-left leading-none"><span class="font-serif-en text-2xl font-bold block">V</span><span class="text-xs">💋</span></div>
+              <div class="text-center text-2xl">👯‍♀️</div>
+              <div class="text-right leading-none rotate-180"><span class="font-serif-en text-lg font-bold block">V</span></div>
+            </button>
+
+            <button
+              type="button"
+              data-note="كل سنة وانتي بخير يا غددووشششتي 💌"
+              class="love-card relative z-30 w-24 h-36 rounded-xl bg-[#E26D85] border-2 border-[#3B171B] shadow-md flex flex-col justify-between p-2.5 text-[#3B171B]"
+              style="transform: rotate(12deg) translateY(8px);"
+            >
+              <div class="text-left leading-none"><span class="font-serif-en text-2xl font-bold block">E</span><span class="text-xs">❣️</span></div>
+              <div class="text-center text-3xl">☀️</div>
+              <div class="text-right leading-none rotate-180"><span class="font-serif-en text-lg font-bold block">E</span></div>
+            </button>
+          </div>
+
+          <div class="mt-6 min-h-[52px] px-6 flex items-center justify-center">
+            <p id="cardNoteText" class="inline-block px-5 py-2.5 rounded-full bg-[#FDF8F3] border border-[#E3CFBC] font-amiri text-lg font-bold text-[#7A1C24] shadow-sm">
+              اضغطي على أي بطاقة لتظهر رسالتها 💗
+            </p>
+          </div>
+
+          <p class="mt-4 font-amiri text-base text-[#7A1C24]">🤍 ...LOVE لكِ دائماً</p>
+          <div class="w-16 h-[1.5px] bg-[#E26D85]/45 mx-auto mt-8"></div>
+        </section>
+
+        <!-- Gift Song & "أغانينا :" Music Player -->
+        <section class="px-6 py-6 text-center">
+          <p class="font-serif-en italic text-xl text-[#7A1C24] mb-4" dir="ltr">
+            A gift song for you
+          </p>
+
+          <div class="relative mx-auto w-64 sm:w-72 select-none">
+            <div id="musicNotes" class="notes-hidden transition-opacity duration-500">
+              <span class="note-anim-1 absolute top-2 left-12 text-[#B03A4B] text-xl">♪</span>
+              <span class="note-anim-2 absolute top-0 right-14 text-[#E26D85] text-lg">♫</span>
+              <span class="note-anim-3 absolute top-8 right-6 text-[#7A1C24] text-base">♪</span>
+            </div>
+
+            <svg viewBox="0 0 260 220" class="w-full h-auto drop-shadow-md" fill="none">
+              <rect x="28" y="14" width="204" height="106" rx="12" fill="#7A1C24" stroke="#5D1219" stroke-width="2"/>
+              <rect x="42" y="26" width="176" height="84" rx="8" fill="#EFE3D3" stroke="#D5C0AB" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="130" y="72" text-anchor="middle" fill="#A83648" font-family="Cormorant Garamond, serif" font-size="22" font-style="italic">for you</text>
+              <rect x="18" y="110" width="224" height="92" rx="14" fill="#7A1C24" stroke="#5D1219" stroke-width="2"/>
+              <rect x="28" y="118" width="204" height="76" rx="10" fill="#EFE3D3"/>
+              <circle cx="48" cy="134" r="5" fill="#BFA388"/>
+              <circle cx="64" cy="134" r="5" fill="#BFA388"/>
+              <g id="vinylRecord" class="vinyl-paused" style="transform-origin: 124px 156px;">
+                <circle cx="124" cy="156" r="34" fill="#2A1014"/>
+                <circle cx="124" cy="156" r="28" stroke="#421D23" stroke-width="1.5"/>
+                <circle cx="124" cy="156" r="22" stroke="#421D23" stroke-width="1.2"/>
+                <circle cx="124" cy="156" r="16" stroke="#421D23" stroke-width="1"/>
+                <circle cx="124" cy="156" r="10" fill="#E26D85"/>
+                <circle cx="124" cy="156" r="3" fill="#EFE3D3"/>
+              </g>
+              <circle cx="198" cy="134" r="6" fill="#BFA388"/>
+              <path d="M198 134L192 162L168 176" stroke="#7C5E4B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="160" y="172" width="12" height="7" rx="2" transform="rotate(-30 160 172)" fill="#5D1219"/>
+              <rect x="34" y="202" width="38" height="8" rx="2" fill="#5D1219"/>
+              <rect x="188" y="202" width="38" height="8" rx="2" fill="#5D1219"/>
+              <path d="M108 202V210C108 214 111 217 115 217H145C149 217 152 214 152 210V202" stroke="#5D1219" stroke-width="5" fill="none"/>
+            </svg>
+          </div>
+
+          <div class="mt-4 flex items-center justify-center gap-2.5">
+            <button
+              id="giftToggleBtn"
+              type="button"
+              class="inline-flex items-center gap-2.5 px-8 py-3 rounded-full bg-[#7A1C24] hover:bg-[#5D1219] active:scale-95 text-[#F5EFE6] text-sm font-semibold shadow-lg transition cursor-pointer"
+            >
+              <span id="giftBtnIcon">▶</span>
+              <span id="giftBtnLabel">تشغيل</span>
+            </button>
+          </div>
+
+          <!-- Gift Song Panel -->
+          <div
+            id="giftPanel"
+            class="mt-4 mx-auto max-w-[330px] bg-[#FDF8F3] border border-[#E3CFBC] rounded-2xl p-3 shadow-sm text-right"
+            style="display: none; min-height: 152px;"
+          >
+            <div class="mb-2.5 rounded-xl bg-[#F5EFE6] border border-[#E3CFBC] px-3 py-2 text-center">
+              <p class="font-amiri text-sm font-bold text-[#7A1C24]">إهداء خاص لغدوشه — from Mahawe ❤️</p>
+              <p class="text-[11px] text-[#3B171B]/80 mt-0.5">
+                أغنية مهداة لبداية يناير 2027؛ يفتح سبوتيفاي فوراً مع دعم MP3 الكامل.
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-amiri text-sm font-bold text-[#7A1C24]">🎁 أغنية الإهداء</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <label
+                  for="giftUploadInput"
+                  class="px-2 py-1 rounded-lg bg-[#EFE3D3] border border-[#7A1C24]/30 text-[#7A1C24] hover:bg-[#7A1C24] hover:text-[#F5EFE6] text-[11px] font-semibold cursor-pointer transition"
+                >
+                  MP3
+                </label>
+                <input id="giftUploadInput" type="file" accept="audio/*" class="hidden" />
+                <a
+                  href="https://open.spotify.com/track/3aO4hck5p1mvDpfq5ZqIZt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-2.5 py-1 rounded-lg bg-[#7A1C24] text-[#F5EFE6] hover:bg-[#5D1219] text-[11px] font-semibold transition"
+                >
+                  Spotify
+                </a>
+              </div>
+            </div>
+            <p id="giftStatus" class="hidden text-[11px] text-[#5D1219]/80 mb-1.5 truncate"></p>
+            <audio id="giftAudioPlayer" preload="auto" class="hidden"></audio>
+            <div id="giftFrameBox" class="rounded-xl overflow-hidden border border-[#E3CFBC] bg-[#F5EFE6]" style="min-height: 84px;"></div>
+          </div>
+
+          <!-- "أغانينا :" Track Switcher -->
+          <div id="eqCard" class="mt-6 mx-auto max-w-[330px] bg-[#FDF8F3] border border-[#E3CFBC] rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-end gap-1 h-6">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+              </div>
+              <span class="font-amiri text-base font-bold text-[#3B171B]">أغانينا :</span>
+              <div class="w-8 h-8 rounded-full bg-[#2A1014] flex items-center justify-center">
+                <div class="w-2.5 h-2.5 rounded-full bg-[#E26D85]"></div>
+              </div>
+            </div>
+
+            <audio id="sharedAudioPlayer" preload="auto" class="hidden"></audio>
+
+            <div class="flex flex-col gap-2.5 mb-3 text-right">
+              <div class="song-row rounded-xl border border-[#7A1C24] bg-[#7A1C24]/10 p-2.5 transition" data-idx="0">
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" data-select="0" class="flex-1 flex items-center justify-between text-[#7A1C24] text-sm font-amiri font-bold cursor-pointer">
+                    <span>الملك والملك - القاني</span>
+                    <span class="text-xs">♪</span>
+                  </button>
+                  <a href="https://open.spotify.com/track/4yGNfsYhdgnGZB3fRIhaF4" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-[#7A1C24] text-[#F5EFE6] text-[11px] font-semibold">Spotify</a>
+                  <label for="upload0" class="px-2 py-1 rounded-lg bg-[#FDF8F3] border border-[#7A1C24]/40 text-[#7A1C24] text-[11px] font-semibold cursor-pointer">MP3</label>
+                  <input id="upload0" type="file" accept="audio/*" class="hidden" data-upload="0" />
+                </div>
+                <p id="status0" class="hidden mt-1 text-[11px] text-[#5D1219]/80"></p>
+              </div>
+
+              <div class="song-row rounded-xl border border-[#E3CFBC] bg-[#FDF8F3] p-2.5 transition" data-idx="1">
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" data-select="1" class="flex-1 flex items-center justify-between text-[#3B171B] text-sm font-amiri font-bold cursor-pointer">
+                    <span>شمسين</span>
+                    <span class="text-xs opacity-40">♪</span>
+                  </button>
+                  <a href="https://open.spotify.com/track/774iD9GJDaxq7pAiZCFLC0" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-[#7A1C24] text-[#F5EFE6] text-[11px] font-semibold">Spotify</a>
+                  <label for="upload1" class="px-2 py-1 rounded-lg bg-[#FDF8F3] border border-[#E3CFBC] text-[#3B171B] text-[11px] font-semibold cursor-pointer">MP3</label>
+                  <input id="upload1" type="file" accept="audio/*" class="hidden" data-upload="1" />
+                </div>
+                <p id="status1" class="hidden mt-1 text-[11px] text-[#3B171B]/65"></p>
+              </div>
+            </div>
+
+            <div id="playlistFrameBox" class="mb-3 rounded-xl overflow-hidden border border-[#E3CFBC] bg-[#F5EFE6]" style="min-height: 84px;"></div>
+
+            <input id="seekSlider" type="range" min="0" max="240" value="0" step="0.5" class="seek-slider" aria-label="شريط التقدم" />
+            <div class="flex items-center justify-between gap-2 text-[11px] text-[#7A1C24]/80 mt-1.5 font-serif-en" dir="ltr">
+              <span id="musicTimer">0:00 / 4:00</span>
+              <span id="musicDuration">4:00</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Closing Puzzle & Farewell -->
+        <section class="px-6 pt-8 pb-12 text-center">
+          <p class="font-serif-en italic text-xl text-[#7A1C24] mb-3" dir="ltr">you &amp; me</p>
+
+          <div class="relative mx-auto w-60 mb-5">
+            <span class="twinkle absolute -top-2 left-6 text-[#E26D85] text-lg">✦</span>
+            <span class="twinkle-delay absolute top-4 right-4 text-[#7A1C24] text-sm">✦</span>
+            <span class="twinkle absolute bottom-2 left-10 text-[#7A1C24] text-xs">✦</span>
+            <span class="twinkle-delay absolute -bottom-1 right-10 text-[#E26D85] text-lg">♥</span>
+            <svg viewBox="0 0 240 130" class="w-full h-auto drop-shadow-md" fill="none">
+              <path d="M36 30H118V50C128 50 136 58 136 68C136 78 128 86 118 86V102H86C86 112 78 120 68 120C58 120 50 112 50 102H36V80C26 80 18 72 18 62C18 52 26 44 36 44V30Z" fill="#7A1C24"/>
+              <path d="M120 30H148C148 20 156 12 166 12C176 12 184 20 184 30H206V102H120V86C130 86 138 78 138 68C138 58 130 50 120 50V30Z" fill="#8D242C"/>
+              <text x="74" y="88" text-anchor="middle" fill="#FDF8F3" font-family="Cormorant Garamond, serif" font-size="16" font-style="italic">you</text>
+              <text x="162" y="88" text-anchor="middle" fill="#FDF8F3" font-family="Cormorant Garamond, serif" font-size="16" font-style="italic">me</text>
+            </svg>
+          </div>
+
+          <p class="font-amiri text-xl font-bold text-[#3B171B] mb-10">🤍 وكل سنة نكمّل بعض</p>
+
+          <div class="heart-pulse inline-block mb-6">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="#7A1C24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+
+          <p class="font-amiri text-2xl sm:text-3xl leading-[1.9] font-bold text-[#3B171B] mb-5">
+            يا غرام العام يا مسك الختام
+            <br />
+            أنتِ أجمل شي بالعام الجديد
+          </p>
+
+          <p class="font-amiri text-base text-[#7A1C24] mb-9">
+            كُتب بكل حُب لأجلك غدوشه — from Mahawe❤️
+          </p>
+
+          <button
+            id="backBtn"
+            type="button"
+            class="px-7 py-3 rounded-full border-2 border-[#7A1C24] text-[#7A1C24] hover:bg-[#7A1C24] hover:text-[#F5EFE6] text-sm font-semibold transition cursor-pointer"
+          >
+            العودة لصندوق البريد
+          </button>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      let openingInFlight = false;
+      let isOpened = false;
+      let fwRunning = false;
+      let fwRaf = null;
+
+      function startFireworks() {
+        const canvas = document.getElementById("fireworksCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        function resize() {
+          canvas.width = canvas.offsetWidth || 480;
+          canvas.height = canvas.offsetHeight || 400;
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        const particles = [];
+        const colors = ["#FFF6EB", "#FFD1DC", "#E8A5B3", "#F6D8AE", "#FF9DB0"];
+
+        function burst() {
+          const cx = 60 + Math.random() * Math.max(80, canvas.width - 120);
+          const cy = 50 + Math.random() * (canvas.height * 0.45);
+          const count = 36;
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count;
+            const speed = 1.2 + Math.random() * 2.8;
+            particles.push({
+              x: cx, y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              alpha: 1,
+              decay: 0.014 + Math.random() * 0.01,
+              color,
+              size: 1.6 + Math.random() * 1.5
+            });
+          }
+        }
+
+        burst();
+        fwRunning = true;
+        let frame = 0;
+
+        function tick() {
+          if (!fwRunning) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          frame++;
+          if (frame % 42 === 0) burst();
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.03;
+            p.alpha -= p.decay;
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          fwRaf = requestAnimationFrame(tick);
+        }
+        if (fwRaf) cancelAnimationFrame(fwRaf);
+        fwRaf = requestAnimationFrame(tick);
+      }
+
+      function stopFireworks() {
+        fwRunning = false;
+        if (fwRaf) {
+          cancelAnimationFrame(fwRaf);
+          fwRaf = null;
+        }
+      }
+
+      function openExperience() {
+        if (openingInFlight || isOpened) return;
+        openingInFlight = true;
+        isOpened = true;
+
+        const mailbox = document.getElementById("mailboxScreen");
+        const mainWrap = document.getElementById("main");
+        const mainScreen = document.getElementById("mainScreen");
+
+        if (mailbox) mailbox.style.display = "none";
+        if (mainWrap) mainWrap.setAttribute("aria-hidden", "false");
+        if (mainScreen) mainScreen.style.display = "block";
+
+        window.scrollTo({ top: 0, behavior: "instant" });
+        startFireworks();
+
+        window.setTimeout(() => {
+          openingInFlight = false;
+        }, 120);
+      }
+
+      function closeExperience() {
+        stopFireworks();
+        isOpened = false;
+        openingInFlight = false;
+
+        const mailbox = document.getElementById("mailboxScreen");
+        const mainWrap = document.getElementById("main");
+        const mainScreen = document.getElementById("mainScreen");
+
+        if (mainScreen) mainScreen.style.display = "none";
+        if (mainWrap) mainWrap.setAttribute("aria-hidden", "true");
+        if (mailbox) mailbox.style.display = "flex";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      window.__openGhdousha = openExperience;
+      window.__closeGhdousha = closeExperience;
+
+      const openBtn = document.getElementById("openBtn");
+      if (openBtn) {
+        openBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          openExperience();
+        });
+        openBtn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openExperience();
+          }
+        });
+      }
+
+      const backBtn = document.getElementById("backBtn");
+      if (backBtn) {
+        backBtn.addEventListener("click", closeExperience);
+      }
+
+      // Envelope toggle
+      const envelopeTrigger = document.getElementById("envelopeTrigger");
+      const letterPaper = document.getElementById("letterPaper");
+      const envelopeHint = document.getElementById("envelopeHint");
+      let letterOpen = false;
+
+      if (envelopeTrigger && letterPaper) {
+        envelopeTrigger.addEventListener("click", () => {
+          letterOpen = !letterOpen;
+          envelopeTrigger.classList.toggle("envelope-open", letterOpen);
+          letterPaper.classList.toggle("open", letterOpen);
+          if (envelopeHint) {
+            envelopeHint.textContent = letterOpen ? "اضغطي لإغلاق الظرف" : "اضغطي على الظرف";
+          }
+        });
+      }
+
+      // LOVE cards
+      const cards = document.querySelectorAll(".love-card");
+      const cardNoteText = document.getElementById("cardNoteText");
+      cards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const isAlreadyActive = card.classList.contains("active");
+          cards.forEach((c) => c.classList.remove("active"));
+          if (!isAlreadyActive) {
+            card.classList.add("active");
+            const note = card.getAttribute("data-note");
+            if (cardNoteText && note) cardNoteText.textContent = note;
+          } else if (cardNoteText) {
+            cardNoteText.textContent = "اضغطي على أي بطاقة لتظهر رسالتها 💗";
+          }
+        });
+      });
+
+      // IndexedDB persistence for uploaded MP3 files
+      const DB_NAME = "ghdousha_songs_db";
+      const STORE_NAME = "songs";
+
+      function openSongsDB() {
+        return new Promise((resolve) => {
+          try {
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME, { keyPath: "id" });
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function saveSongBlob(id, file) {
+        const db = await openSongsDB();
+        if (!db) return;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            tx.objectStore(STORE_NAME).put({ id, name: file.name, blob: file });
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (_) {
+            resolve(false);
+          }
+        });
+      }
+
+      async function loadSongBlob(id) {
+        const db = await openSongsDB();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const req = tx.objectStore(STORE_NAME).get(id);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      // Audio state & controls
+      const LETTER_CONFIG = {
+        audioUrls: {
+          gift: "./songs/gift.mp3",
+          alQani: "./songs/al-qani.mp3",
+          shamsayn: "./songs/shamsayn.mp3"
+        }
+      };
+
+      const giftConfig = {
+        spotifyId: "3aO4hck5p1mvDpfq5ZqIZt",
+        localSrc: LETTER_CONFIG.audioUrls.gift,
+        uploadedUrl: null,
+        fileName: null
+      };
+
+      const tracks = [
+        {
+          title: "الملك والملك - القاني",
+          spotifyId: "4yGNfsYhdgnGZB3fRIhaF4",
+          localSrc: LETTER_CONFIG.audioUrls.alQani,
+          uploadedUrl: null,
+          fileName: null
+        },
+        {
+          title: "شمسين",
+          spotifyId: "774iD9GJDaxq7pAiZCFLC0",
+          localSrc: LETTER_CONFIG.audioUrls.shamsayn,
+          uploadedUrl: null,
+          fileName: null
+        }
+      ];
+
+      let currentIdx = 0;
+      let activeMode = "gift";
+      let playing = false;
+      let loopEnabled = false;
+
+      const giftBtn = document.getElementById("giftToggleBtn");
+      const giftBtnIcon = document.getElementById("giftBtnIcon");
+      const giftBtnLabel = document.getElementById("giftBtnLabel");
+      const giftPanel = document.getElementById("giftPanel");
+      const giftStatus = document.getElementById("giftStatus");
+      const giftAudioEl = document.getElementById("giftAudioPlayer");
+      const giftUploadInput = document.getElementById("giftUploadInput");
+      const giftFrameBox = document.getElementById("giftFrameBox");
+      const playlistFrameBox = document.getElementById("playlistFrameBox");
+      const sharedAudioEl = document.getElementById("sharedAudioPlayer");
+      const vinylRecord = document.getElementById("vinylRecord");
+      const musicNotes = document.getElementById("musicNotes");
+      const eqCard = document.getElementById("eqCard");
+      const seekSlider = document.getElementById("seekSlider");
+      const musicTimer = document.getElementById("musicTimer");
+      const musicDuration = document.getElementById("musicDuration");
+
+      function fmt(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${m}:${r < 10 ? "0" : ""}${r}`;
+      }
+
+      function updateProgressUI(cur, dur) {
+        const safeDur = Number.isFinite(dur) && dur > 0 ? dur : 240;
+        const safeCur = Math.max(0, Math.min(safeDur, Number(cur) || 0));
+        if (seekSlider) {
+          seekSlider.max = String(safeDur);
+          seekSlider.value = String(safeCur);
+        }
+        if (musicTimer) musicTimer.textContent = `${fmt(safeCur)} / ${fmt(safeDur)}`;
+        if (musicDuration) musicDuration.textContent = fmt(safeDur);
+      }
+
+      function setPlayingVisual(state) {
+        playing = state;
+        if (giftBtnIcon) giftBtnIcon.textContent = state ? "❚❚" : "▶";
+        if (giftBtnLabel) giftBtnLabel.textContent = state ? "إيقاف" : "تشغيل";
+        if (vinylRecord) {
+          vinylRecord.classList.toggle("vinyl-spinning", state);
+          vinylRecord.classList.toggle("vinyl-paused", !state);
+        }
+        if (musicNotes) musicNotes.classList.toggle("notes-hidden", !state);
+        if (eqCard) eqCard.classList.toggle("playing", state);
+      }
+
+      function mountSpotifyEmbed(container, trackId, title, forceReload) {
+        if (!container) return;
+        if (!forceReload && container.dataset.trackId === trackId && container.querySelector("iframe")) return;
+        container.dataset.trackId = trackId;
+        const iframe = document.createElement("iframe");
+        iframe.title = title;
+        iframe.src = `https://open.spotify.com/embed/track/${trackId}?utm_source=generator`;
+        iframe.width = "100%";
+        iframe.height = "84";
+        iframe.frameBorder = "0";
+        iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+        iframe.loading = "lazy";
+        iframe.className = "block w-full h-[84px]";
+        container.innerHTML = "";
+        container.appendChild(iframe);
+      }
+
+      function openGiftPanel() {
+        if (!giftPanel) return;
+        giftPanel.style.display = "block";
+        giftPanel.style.minHeight = "152px";
+        mountSpotifyEmbed(giftFrameBox, giftConfig.spotifyId, "Spotify Embed - Gift Song", false);
+      }
+
+      async function tryAudioOn(player, src) {
+        if (!player || !src) return false;
+        try {
+          player.preload = "auto";
+          player.loop = loopEnabled;
+          if (player.src !== src) player.src = src;
+          await player.play();
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      (async function hydratePersistedSongs() {
+        const savedGift = await loadSongBlob("gift");
+        if (savedGift && savedGift.blob) {
+          giftConfig.uploadedUrl = URL.createObjectURL(savedGift.blob);
+          giftConfig.fileName = savedGift.name || "gift.mp3";
+          if (giftAudioEl) giftAudioEl.src = giftConfig.uploadedUrl;
+          if (giftStatus) {
+            giftStatus.textContent = `MP3: ${giftConfig.fileName}`;
+            giftStatus.classList.remove("hidden");
+          }
+        } else if (giftAudioEl) {
+          giftAudioEl.src = giftConfig.localSrc;
+        }
+
+        for (let i = 0; i < tracks.length; i++) {
+          const saved = await loadSongBlob(`track_${i}`);
+          const statusEl = document.getElementById(`status${i}`);
+          if (saved && saved.blob) {
+            tracks[i].uploadedUrl = URL.createObjectURL(saved.blob);
+            tracks[i].fileName = saved.name || `track_${i}.mp3`;
+            if (statusEl) {
+              statusEl.textContent = `MP3: ${tracks[i].fileName}`;
+              statusEl.classList.remove("hidden");
+            }
+          }
+          if (i === 0) {
+            mountSpotifyEmbed(playlistFrameBox, tracks[0].spotifyId, `Spotify Embed - ${tracks[0].title}`, false);
+            if (sharedAudioEl) sharedAudioEl.src = tracks[0].uploadedUrl || tracks[0].localSrc;
+          }
+        }
+      })();
+
+      if (giftBtn) {
+        giftBtn.addEventListener("click", async () => {
+          openGiftPanel();
+          activeMode = "gift";
+          if (playing) {
+            if (giftAudioEl) giftAudioEl.pause();
+            if (sharedAudioEl) sharedAudioEl.pause();
+            setPlayingVisual(false);
+            return;
+          }
+          if (sharedAudioEl) sharedAudioEl.pause();
+          const src = giftConfig.uploadedUrl || giftConfig.localSrc;
+          const playedLocal = await tryAudioOn(giftAudioEl, src);
+          setPlayingVisual(true);
+          if (!playedLocal) {
+            mountSpotifyEmbed(giftFrameBox, giftConfig.spotifyId, "Spotify Embed - Gift Song", true);
+          }
+        });
+      }
+
+      if (giftUploadInput) {
+        giftUploadInput.addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (giftConfig.uploadedUrl) URL.revokeObjectURL(giftConfig.uploadedUrl);
+          giftConfig.uploadedUrl = URL.createObjectURL(file);
+          giftConfig.fileName = file.name;
+          await saveSongBlob("gift", file);
+          openGiftPanel();
+          activeMode = "gift";
+          if (giftStatus) {
+            giftStatus.textContent = `MP3: ${file.name}`;
+            giftStatus.classList.remove("hidden");
+          }
+          if (await tryAudioOn(giftAudioEl, giftConfig.uploadedUrl)) {
+            setPlayingVisual(true);
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-select]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.getAttribute("data-select"));
+          currentIdx = idx;
+          activeMode = "shared";
+          const track = tracks[idx];
+
+          document.querySelectorAll(".song-row").forEach((row) => {
+            const rIdx = Number(row.getAttribute("data-idx"));
+            const active = rIdx === idx;
+            row.classList.toggle("border-[#7A1C24]", active);
+            row.classList.toggle("bg-[#7A1C24]/10", active);
+            row.classList.toggle("border-[#E3CFBC]", !active);
+            row.classList.toggle("bg-[#FDF8F3]", !active);
+          });
+
+          mountSpotifyEmbed(playlistFrameBox, track.spotifyId, `Spotify Embed - ${track.title}`, true);
+
+          if (giftAudioEl) giftAudioEl.pause();
+          const src = track.uploadedUrl || track.localSrc;
+          const playedLocal = await tryAudioOn(sharedAudioEl, src);
+          setPlayingVisual(true || playedLocal);
+        });
+      });
+
+      document.querySelectorAll("[data-upload]").forEach((input) => {
+        input.addEventListener("change", async (e) => {
+          const idx = Number(input.getAttribute("data-upload"));
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const track = tracks[idx];
+          if (track.uploadedUrl) URL.revokeObjectURL(track.uploadedUrl);
+          track.uploadedUrl = URL.createObjectURL(file);
+          track.fileName = file.name;
+          await saveSongBlob(`track_${idx}`, file);
+          const statusEl = document.getElementById(`status${idx}`);
+          if (statusEl) {
+            statusEl.textContent = `MP3: ${file.name}`;
+            statusEl.classList.remove("hidden");
+          }
+          if (giftAudioEl) giftAudioEl.pause();
+          activeMode = "shared";
+          if (await tryAudioOn(sharedAudioEl, track.uploadedUrl)) {
+            setPlayingVisual(true);
+          }
+        });
+      });
+
+      function bindProgress(player, mode) {
+        if (!player) return;
+        player.addEventListener("loadedmetadata", () => {
+          if (activeMode === mode && Number.isFinite(player.duration) && player.duration > 0) {
+            updateProgressUI(player.currentTime || 0, player.duration);
+          }
+        });
+        player.addEventListener("timeupdate", () => {
+          if (activeMode === mode) {
+            updateProgressUI(player.currentTime || 0, player.duration || 240);
+          }
+        });
+        player.addEventListener("play", () => {
+          activeMode = mode;
+          setPlayingVisual(true);
+        });
+        player.addEventListener("pause", () => {
+          setPlayingVisual(false);
+        });
+        player.addEventListener("ended", () => {
+          if (loopEnabled) {
+            player.currentTime = 0;
+            player.play().catch(() => {});
+          } else {
+            setPlayingVisual(false);
+          }
+        });
+      }
+
+      bindProgress(giftAudioEl, "gift");
+      bindProgress(sharedAudioEl, "shared");
+
+      if (seekSlider) {
+        seekSlider.addEventListener("input", () => {
+          const val = Number(seekSlider.value);
+          const activePlayer = activeMode === "gift" ? giftAudioEl : sharedAudioEl;
+          if (activePlayer && Number.isFinite(activePlayer.duration) && activePlayer.duration > 0) {
+            activePlayer.currentTime = val;
+            updateProgressUI(val, activePlayer.duration);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
